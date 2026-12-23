@@ -1858,9 +1858,9 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, "localhost", () => {
-    console.log(`BCMC Road Cutting Portal running at http://localhost:${PORT}`);
-  });
+  app.listen(PORT, "0.0.0.0", () => {
+  console.log(`BCMC Road Cutting Portal running on port ${PORT}`);
+});
 }
 
 startServer().catch((err) => {
