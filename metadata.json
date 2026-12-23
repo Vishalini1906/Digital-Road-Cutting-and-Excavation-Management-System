@@ -1,0 +1,6 @@
+{
+  "name": "Ballari Digital Road Cutting & Excavation Portal",
+  "description": "Digital Road Cutting & Excavation Permission Management System for Ballari City Municipal Corporation, Karnataka.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
