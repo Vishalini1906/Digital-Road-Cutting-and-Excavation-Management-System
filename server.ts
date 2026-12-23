@@ -1,10 +1,10 @@
 import 'dotenv/config';
 import crypto from 'crypto';
+import fs from 'fs';
 import express, { type Request, type Response } from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { createServer as createViteServer } from 'vite';
 import {
   canTransitionApplicationStatus,
   generateApplicationNumber,
@@ -1844,23 +1844,37 @@ async function startServer() {
     res.json({ type: 'application', record: application });
   });
 
-  if (process.env.NODE_ENV !== 'production') {
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.status(200).json({ ok: true });
+  });
+
+  const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true';
+
+  if (!isProduction) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.resolve(__dirname, 'dist');
+    const distPath = fs.existsSync(path.resolve(__dirname, 'dist'))
+      ? path.resolve(__dirname, 'dist')
+      : path.resolve(__dirname, '..', 'dist');
+    if (!fs.existsSync(path.join(distPath, 'index.html'))) {
+      console.error(`Production build missing at ${distPath}. Run "npm run build" before starting.`);
+    }
     app.use(express.static(distPath));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-  console.log(`BCMC Road Cutting Portal running on port ${PORT}`);
-});
+  const server = app.listen(PORT, '0.0.0.0', () => {
+    console.log(`BCMC Road Cutting Portal running on port ${PORT}`);
+  });
+  server.keepAliveTimeout = 120000;
+  server.headersTimeout = 120000;
 }
 
 startServer().catch((err) => {
