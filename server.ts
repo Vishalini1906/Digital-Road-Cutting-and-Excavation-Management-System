@@ -1871,7 +1871,7 @@ async function startServer() {
   }
 
   const server = app.listen(PORT, '0.0.0.0', () => {
-    console.log(`BCMC Road Cutting Portal running on port ${PORT}`);
+    console.log(`BCMC Road Cutting Portal running at http://localhost:${PORT}`);
   });
   server.keepAliveTimeout = 120000;
   server.headersTimeout = 120000;
