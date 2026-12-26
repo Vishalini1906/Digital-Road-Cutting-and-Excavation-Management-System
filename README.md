@@ -1,6 +1,7 @@
-# Digital Road Cutting and Excavation Permission Management System
+# **Digital Road Cutting and Excavation Permission Management System**
 
-A web application for requesting, approving and tracking road-cutting work, designed for Ballari City Municipal Corporation, Karnataka.
+A centralized digital portal for requesting, approving, and tracking road-cutting and excavation permits, designed for Ballari City Municipal Corporation, Karnataka.
+It tracks every excavation from initial application and department routing through live GPS work monitoring, citizen complaint handling, and verified road restoration.
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -8,10 +9,9 @@ A web application for requesting, approving and tracking road-cutting work, desi
 ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)
 ![Mapbox](https://img.shields.io/badge/Mapbox_GL_JS-000000?logo=mapbox)
 
-> **Note:** This is an academic prototype. It is not an official service of the corporation and has not been piloted there.
+## **Contents**
 
-## Contents
-
+- [Application Screenshots](#application-screenshots)
 - [The Problem](#the-problem)
 - [Features](#features)
 - [System Architecture](#system-architecture)
@@ -20,59 +20,60 @@ A web application for requesting, approving and tracking road-cutting work, desi
 - [Getting Started](#getting-started)
 - [Testing](#testing)
 - [Security](#security)
-- [Future Scope](#Future-scope)
+- [Future Scope](#future-scope)
 - [Team](#team)
-## Application Screenshots
-**Landing Page** 
-<img width="801" height="502" alt="image" src="https://github.com/user-attachments/assets/f9996d63-3f64-40ea-9d3c-82c3924df9e1" />
 
-**Login page with portal selection**
-<img width="941" height="448" alt="image" src="https://github.com/user-attachments/assets/f29300bc-e12d-4878-a86f-8bdafa854cfc" />
+## **Application Screenshots**
 
-**Applicant dashboard**
-<img width="928" height="448" alt="image" src="https://github.com/user-attachments/assets/5067e332-aa72-4084-bc99-5d64575b90cb" />
+### **Landing Page**
+<img width="801" height="502" alt="Landing Page" src="https://github.com/user-attachments/assets/f9996d63-3f64-40ea-9d3c-82c3924df9e1" />
 
-**Active sites map of the officials portal and dashboard**
-<img width="953" height="509" alt="image" src="https://github.com/user-attachments/assets/3f7f9b65-6e07-4b04-8c1e-bd77bbc53bd3" />
-<img width="953" height="459" alt="image" src="https://github.com/user-attachments/assets/133a4712-160b-42c7-a311-a9782c9f2eb9" />
+### **Login Page with Portal Selection**
+<img width="941" height="448" alt="Login Page with Portal Selection" src="https://github.com/user-attachments/assets/f29300bc-e12d-4878-a86f-8bdafa854cfc" />
 
+### **Applicant Dashboard**
+<img width="928" height="448" alt="Applicant Dashboard" src="https://github.com/user-attachments/assets/5067e332-aa72-4084-bc99-5d64575b90cb" />
 
-## The Problem
+### **Active Sites Map of the Officials Portal and Dashboard**
+<img width="953" height="509" alt="Officials Portal Active Sites Map" src="https://github.com/user-attachments/assets/3f7f9b65-6e07-4b04-8c1e-bd77bbc53bd3" />
+<img width="953" height="459" alt="Officials Portal Dashboard" src="https://github.com/user-attachments/assets/133a4712-160b-42c7-a311-a9782c9f2eb9" />
+
+## **The Problem**
 
 Roads are cut again and again for water, drainage, electrical and telecom work. Our team's survey at the Ballari City Corporation found that this work is not tracked after permission is given. Nobody can see from one place which sites are open, which are delayed, or which roads are still waiting to be restored.
 
 This system follows each permit from application to verified road restoration.
 
-## Features
+## **Features**
 
-**Applicants**
+### **Applicants**
 - Register, submit requests with a map location and documents, and track status
 - Start, pause, resume and stop GPS tracking for approved work
 - Report progress and upload restoration photographs
 
-**Municipal officers and department heads**
+### **Municipal Officers and Department Heads**
 - Approve, reject or return applications, with deadlines and work conditions
 - Monitor sites on a map, with overdue work shown in red
 - Handle complaints and verify restoration before closure
 
-**Super Admin**
+### **Super Admin**
 - Create official accounts, manage departments and applicants
 - View city-wide analytics and the excavation map
 
-**Citizens**
+### **Citizens**
 - Report and track road problems without an account
 
-### Departments covered
+### **Departments Covered**
 
 Road and Infrastructure · Water Supply · Underground Drainage · Electrical · Telecom and Utilities
 
-## System Architecture
+## **System Architecture**
 
 The system follows a three-tier client-server architecture. The React frontend sends requests to the Express backend, which checks identity and role, validates the data, and reads from or writes to Supabase. The browser never writes to the database directly.
 
 ![System Architecture](docs/diagrams/architecture.svg)
 
-### Architecture Workflow
+### **Architecture Workflow**
 
 1. **User Interface:** Each role works through its own portal. Citizens use the public page without an account.
 2. **Backend Processing:** Express handles API requests, applies the workflow rules and routes each case to a department.
@@ -81,11 +82,11 @@ The system follows a three-tier client-server architecture. The React frontend s
 5. **Maps and Tracking:** Mapbox displays sites, and the browser Geolocation API supplies coordinates during work.
 6. **Analytics:** Recharts draws the dashboard charts.
 
-## Application Workflow
+## **Application Workflow**
 
 ![Application Workflow](docs/diagrams/application-workflow.svg)
 
-### Workflow Steps
+### **Workflow Steps**
 
 1. **Apply:** The applicant submits the road, ward, dimensions, dates, map location and documents.
 2. **Route:** The system creates a number such as `RC-2026-0001` and assigns a department.
@@ -94,11 +95,11 @@ The system follows a three-tier client-server architecture. The React frontend s
 5. **Restore:** Restoration photographs are uploaded for verification.
 6. **Close:** The application closes only after an official approves the proof.
 
-### Complaint Workflow
+### **Complaint Workflow**
 
 ![Complaint Workflow](docs/diagrams/complaint-workflow.svg)
 
-### Map marker colours
+### **Map Marker Colours**
 
 | Colour | Meaning |
 |---|---|
@@ -107,7 +108,7 @@ The system follows a three-tier client-server architecture. The React frontend s
 | Yellow | Not started, paused, awaiting restoration or under process |
 | Grey | Closed or rejected |
 
-## Tech Stack
+## **Tech Stack**
 
 | Layer | Technology |
 |---|---|
@@ -117,15 +118,15 @@ The system follows a three-tier client-server architecture. The React frontend s
 | Maps and charts | Mapbox GL JS, Geolocation API, Recharts |
 | Testing | Node.js test runner |
 
-## Getting Started
+## **Getting Started**
 
-### Prerequisites
+### **Prerequisites**
 
 - Node.js and npm
 - A Supabase project
 - A Mapbox access token (optional: without it, a simplified demo map is shown)
 
-### Installation
+### **Installation**
 
 ```bash
 git clone https://github.com/Vishalini1906/Digital-Road-Cutting-and-Excavation-Management-System.git
@@ -133,7 +134,7 @@ cd Digital-Road-Cutting-and-Excavation-Management-System
 npm install
 ```
 
-### Configuration
+### **Configuration**
 
 1. Run `supabase/schema.sql` in your Supabase project.
 2. Copy `.env.example` to `.env` and fill in the values:
@@ -150,7 +151,7 @@ npm install
 
 Never commit `.env`. The service-role key and session secret must stay on the server.
 
-### Run
+### **Run**
 
 ```bash
 npm run dev
@@ -158,7 +159,7 @@ npm run dev
 
 Open `http://localhost:3000`. Allow location access in the browser to use real GPS tracking.
 
-### Other scripts
+### **Other Scripts**
 
 | Command | Description |
 |---|---|
@@ -166,7 +167,7 @@ Open `http://localhost:3000`. Allow location access in the browser to use real G
 | `npm start` | Starts the built application (macOS and Linux syntax) |
 | `npm run lint` | Runs the TypeScript compiler check |
 
-## Testing
+## **Testing**
 
 ```bash
 node --import tsx --test src/utils/*.test.ts
@@ -174,7 +175,7 @@ node --import tsx --test src/utils/*.test.ts
 
 Nine unit tests on the core rules passed on 22 December 2026. They cover reference numbering, department routing, status transitions, marker colours, input validation, password handling and session tokens. End-to-end system tests are planned and not yet reported.
 
-## Security
+## **Security**
 
 - Passwords are stored as salted `scrypt` hashes
 - Session tokens are signed with HMAC-SHA256 and have an expiry
@@ -184,7 +185,7 @@ Nine unit tests on the core rules passed on 22 December 2026. They cover referen
 
 Uploaded files are currently reachable through public links. Restrict this before any real use.
 
-## Future Scope
+## **Future Scope**
 
 - [ ] Email or OTP verification and SMS notifications
 - [ ] Mobile app with background location tracking
@@ -192,15 +193,9 @@ Uploaded files are currently reachable through public links. Restrict this befor
 - [ ] Kannada interface
 - [ ] Reports on delays and contractor performance
 
-## Team
+## **Team**
 
 - Vishalini M ([@Vishalini1906](https://github.com/Vishalini1906))
 - Sanjeev K S
 - Shri Raksha
 - T G Varun Kumar
----
-
-<p align="center">
-  <em>"Every road we open should be a road we return, restored."</em><br/>
-  Built to make excavation work visible, accountable and complete.
-</p>
