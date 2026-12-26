@@ -1,138 +1,280 @@
-# Digital Road Cutting and Excavation Management System
+# Digital Road Cutting and Excavation Permission Management System
 
-A web-based platform designed to digitize and simplify road cutting and excavation permission management for **Ballari City**. The system connects citizens and municipal officials through a centralized platform for permit applications, public complaints, approval workflows, and project status tracking.
+A web application for requesting, approving and tracking road-cutting work, designed for Ballari City Municipal Corporation, Karnataka.
 
-## 📌 About the Project
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)
+![Mapbox](https://img.shields.io/badge/Mapbox_GL_JS-000000?logo=mapbox)
 
-Traditional road excavation permission processes often involve paperwork, manual approvals, and limited transparency. This project aims to make the process faster, more organized, and accessible through a digital platform.
+> **Note:** This is an academic prototype. It is not an official service of the corporation and has not been piloted there.
 
-Citizens can submit excavation permit requests and report infrastructure-related issues, while officials can review applications, manage complaints, and monitor work progress.
+## Contents
 
-## ✨ Key Features
+- [The Problem](#the-problem)
+- [Features](#features)
+- [System Architecture](#system-architecture)
+- [Application Workflow](#application-workflow)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Testing](#testing)
+- [Security](#security)
+- [Roadmap](#roadmap)
+- [Team](#team)
 
-### 👤 1. Citizen Module
-- Register and log in securely.
-- Submit road cutting and excavation permit applications.
-- Upload supporting photographs.
-- Submit complaints about improperly restored roads.
-- Report damage to underground water and drainage pipelines.
-- Track application and complaint status.
+## The Problem
 
-### 🏢 2. Officials Module
-- View submitted permit applications.
-- Approve or reject requests.
-- Review citizen complaints.
-- Update complaint and work progress statuses.
-- Manage estimated completion timelines.
-- Receive notifications about new requests and complaints.
+Roads are cut again and again for water, drainage, electrical and telecom work. Our team's survey at the Ballari City Corporation found that this work is not tracked after permission is given. Nobody can see from one place which sites are open, which are delayed, or which roads are still waiting to be restored.
 
-### 🛡️ 3. Admin Module
-- Manage users and officials.
-- Monitor permit applications and complaints.
-- Oversee the overall system.
-- Manage administrative operations.
+This system follows each permit from application to verified road restoration.
 
-### 🗺️ 4. Map Integration
-- Map-based location tagging.
-- View excavation and complaint locations.
-- Identify urgent infrastructure issues.
-- Monitor work locations and their status.
+## Features
 
-## 🛠️ Technology Stack
+**Applicants**
+- Register, submit requests with a map location and documents, and track status
+- Start, pause, resume and stop GPS tracking for approved work
+- Report progress and upload restoration photographs
 
-| Component | Technologies |
+**Municipal officers and department heads**
+- Approve, reject or return applications, with deadlines and work conditions
+- Monitor sites on a map, with overdue work shown in red
+- Handle complaints and verify restoration before closure
+
+**Super Admin**
+- Create official accounts, manage departments and applicants
+- View city-wide analytics and the excavation map
+
+**Citizens**
+- Report and track road problems without an account
+
+### Departments covered
+
+Road and Infrastructure · Water Supply · Underground Drainage · Electrical · Telecom and Utilities
+
+## System Architecture
+
+The system follows a three-tier client-server architecture. The React frontend sends requests to the Express backend, which checks identity and role, validates the data, and reads from or writes to Supabase. The browser never writes to the database directly.
+
+```mermaid
+flowchart TB
+
+    U(["APPLICANTS · OFFICIALS · SUPER ADMIN · CITIZENS"])
+
+    subgraph APP["PRESENTATION LAYER"]
+        direction TB
+        FE["React 19 + TypeScript<br/>Landing Page and Three Portals"]
+    end
+
+    subgraph CORE["APPLICATION LAYER"]
+        direction TB
+        BE["Express REST API<br/>Authentication, Validation,<br/>Workflow Rules, Routing"]
+    end
+
+    subgraph DATA["DATA LAYER · SUPABASE"]
+        direction LR
+        DB[("PostgreSQL<br/>Database")]
+        ST[("Storage<br/>Photos and Documents")]
+    end
+
+    subgraph SERVICES["BROWSER SERVICES & LIBRARIES"]
+        direction LR
+        MAP["Mapbox GL JS<br/>Maps and Search"]
+        GPS["Geolocation API<br/>GPS Coordinates"]
+        CH["Recharts<br/>Dashboard Charts"]
+    end
+
+    U --> FE
+    FE <-->|API Requests| BE
+    FE --- MAP
+    FE --- GPS
+    FE --- CH
+    BE <-->|Records| DB
+    BE <-->|Files| ST
+
+    classDef user fill:#172554,stroke:#60A5FA,color:#FFFFFF,stroke-width:2px
+    classDef frontend fill:#123B5D,stroke:#38BDF8,color:#FFFFFF,stroke-width:2px
+    classDef backend fill:#164E45,stroke:#34D399,color:#FFFFFF,stroke-width:2px
+    classDef service fill:#272B36,stroke:#A78BFA,color:#FFFFFF,stroke-width:1.5px
+
+    class U user
+    class FE frontend
+    class BE backend
+    class DB,ST,MAP,GPS,CH service
+```
+
+### Architecture Workflow
+
+1. **User Interface:** Each role works through its own portal. Citizens use the public page without an account.
+2. **Backend Processing:** Express handles API requests, applies the workflow rules and routes each case to a department.
+3. **Authentication:** Passwords are hashed with `scrypt`, and signed session tokens are checked on every protected request.
+4. **Data and Files:** Supabase PostgreSQL stores records, and Supabase Storage holds photographs and documents.
+5. **Maps and Tracking:** Mapbox displays sites, and the browser Geolocation API supplies coordinates during work.
+6. **Analytics:** Recharts draws the dashboard charts.
+
+## Application Workflow
+
+```mermaid
+flowchart TB
+
+    A(["Applicant registers and logs in"]) --> B["Submit application<br/>details, map location, documents"]
+    B --> C["Reference number generated<br/>and department assigned"]
+    C --> D{"Official review"}
+
+    D -->|Correction required| E["Applicant corrects<br/>and resubmits"]
+    E --> D
+    D -->|Rejected| X(["Rejected"])
+    D -->|Approved| F["Deadline and work<br/>conditions set"]
+
+    F --> G["Start work<br/>GPS tracking and progress updates"]
+    G <-->|Pause / Resume| P["Work paused"]
+    G --> H["Upload restoration<br/>photographs"]
+    P --> H
+    H --> I{"Restoration verified?"}
+    I -->|No| G
+    I -->|Yes| J(["Application closed"])
+
+    classDef start fill:#172554,stroke:#60A5FA,color:#FFFFFF,stroke-width:2px
+    classDef step fill:#123B5D,stroke:#38BDF8,color:#FFFFFF,stroke-width:2px
+    classDef work fill:#164E45,stroke:#34D399,color:#FFFFFF,stroke-width:2px
+    classDef check fill:#272B36,stroke:#A78BFA,color:#FFFFFF,stroke-width:1.5px
+    classDef stop fill:#5B1A1A,stroke:#F87171,color:#FFFFFF,stroke-width:2px
+
+    class A,J start
+    class B,C,E,F step
+    class G,P,H work
+    class D,I check
+    class X stop
+```
+
+### Workflow Steps
+
+1. **Apply:** The applicant submits the road, ward, dimensions, dates, map location and documents.
+2. **Route:** The system creates a number such as `RC-2026-0001` and assigns a department.
+3. **Review:** An official approves, rejects or asks for correction.
+4. **Work:** The applicant starts, pauses and resumes work while location and progress are recorded.
+5. **Restore:** Restoration photographs are uploaded for verification.
+6. **Close:** The application closes only after an official approves the proof.
+
+### Complaint Workflow
+
+```mermaid
+flowchart LR
+    A["Submitted"] --> B["Assigned"] --> C["Under<br/>Investigation"] --> D["Action In<br/>Progress"] --> E["Resolved"] --> F(["Closed"])
+
+    classDef step fill:#123B5D,stroke:#38BDF8,color:#FFFFFF,stroke-width:2px
+    class A,B,C,D,E,F step
+```
+
+### Map marker colours
+
+| Colour | Meaning |
 |---|---|
-| Frontend | React.js, TypeScript |
-| Styling | Tailwind CSS |
-| Backend | Node.js, Express.js |
-| Database | Supabase (PostgreSQL) |
-| Maps | Mapbox |
-| Build Tool | Vite |
-| Package Manager | npm |
+| Green | Work in progress, within deadline |
+| Red | Deadline crossed |
+| Yellow | Not started, paused, awaiting restoration or under process |
+| Grey | Closed or rejected |
 
-## ⚙️ Installation and Setup
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS |
+| Backend | Express (TypeScript) |
+| Database and storage | Supabase (PostgreSQL, Storage) |
+| Maps and charts | Mapbox GL JS, Geolocation API, Recharts |
+| Testing | Node.js test runner |
+
+## Getting Started
 
 ### Prerequisites
-- Node.js
-- npm
-- Supabase account
-- Mapbox account
 
-### 1. Clone the Repository
+- Node.js and npm
+- A Supabase project
+- A Mapbox access token (optional: without it, a simplified demo map is shown)
+
+### Installation
 
 ```bash
 git clone https://github.com/Vishalini1906/Digital-Road-Cutting-and-Excavation-Management-System.git
-```
-
-### 2. Navigate to the Project
-
-```bash
 cd Digital-Road-Cutting-and-Excavation-Management-System
-```
-
-### 3. Install Dependencies
-
-```bash
 npm install
 ```
 
-### 4. Configure Environment Variables
+### Configuration
 
-Create a `.env` file in the project root and configure the required credentials:
+1. Run `supabase/schema.sql` in your Supabase project.
+2. Copy `.env.example` to `.env` and fill in the values:
 
-```env
-SUPABASE_URL=your_supabase_url
-SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
-VITE_SUPABASE_URL=your_supabase_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-VITE_MAPBOX_ACCESS_TOKEN=your_mapbox_access_token
-SUPER_ADMIN_PASSCODE=your_admin_passcode
-```
+| Variable | Purpose |
+|---|---|
+| `SUPABASE_URL` | Supabase project URL (server) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side database key |
+| `VITE_SUPABASE_URL` | Supabase project URL (browser) |
+| `VITE_SUPABASE_ANON_KEY` | Public Supabase key |
+| `VITE_MAPBOX_ACCESS_TOKEN` | Mapbox public token |
+| `SESSION_SECRET` | Signs session tokens; set it so logins survive a server restart |
+| `SUPER_ADMIN_PASSCODE` | Optional Super Admin override |
 
-**Important:** Replace the placeholders with your actual credentials. Never upload your `.env` file or expose secret keys on GitHub.
+Never commit `.env`. The service-role key and session secret must stay on the server.
 
-### 5. Run the Development Server
+### Run
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal to access the application.
+Open `http://localhost:3000`. Allow location access in the browser to use real GPS tracking.
 
-### 6. Build for Production
+### Other scripts
+
+| Command | Description |
+|---|---|
+| `npm run build` | Builds the frontend and bundles the server |
+| `npm start` | Starts the built application (macOS and Linux syntax) |
+| `npm run lint` | Runs the TypeScript compiler check |
+
+## Testing
 
 ```bash
-npm run build
+node --import tsx --test src/utils/*.test.ts
 ```
 
-## 🔄 System Workflow
+Nine unit tests on the core rules passed on 22 December 2026. They cover reference numbering, department routing, status transitions, marker colours, input validation, password handling and session tokens. End-to-end system tests are planned and not yet reported.
 
-1. Citizens register and log in.
-2. Citizens submit excavation permit applications or infrastructure complaints.
-3. Officials review the submitted requests.
-4. Officials approve, reject, or update the requests.
-5. Citizens track the progress through the application.
-6. Admin monitors the overall system.
+## Security
 
-## 🎯 Project Objectives
+- Passwords are stored as salted `scrypt` hashes
+- Session tokens are signed with HMAC-SHA256 and have an expiry
+- Role-based access is checked on the server
+- Row Level Security is enabled on database tables
+- Uploads are limited to JPEG, PNG, WebP and PDF, up to 4 MB
 
-- Digitize road cutting and excavation permission processes.
-- Improve transparency between citizens and municipal authorities.
-- Reduce manual paperwork and administrative delays.
-- Enable faster reporting of road and underground utility damage.
-- Improve monitoring of excavation activities across Ballari City.
+Uploaded files are currently reachable through public links. Restrict this before any real use.
 
-## 🚀 Future Enhancements
+## Roadmap
 
-- Advanced GIS-based monitoring.
-- Automated identification of urgent complaints.
-- Detailed analytics and report generation.
-- Integration with additional municipal departments.
+- [ ] Email or OTP verification and SMS notifications
+- [ ] Supabase Realtime for instant updates
+- [ ] Mobile app with background location tracking
+- [ ] Online fee and deposit payment, permits with QR codes
+- [ ] Kannada interface
+- [ ] Reports on delays and contractor performance
 
-## 👩‍💻 Project Information
+## Team
 
-**Project Name:** Digital Road Cutting and Excavation Management System  
-**Project Location:** Ballari, Karnataka, India  
-**Category:** Smart City / E-Governance  
+Department of CSE (Data Science), Ballari Institute of Technology & Management (2026–2027)
 
-*Building a smarter, more transparent, and accountable urban infrastructure management system for Ballari City.*
+- Vishalini M ([@Vishalini1906](https://github.com/Vishalini1906))
+- Sanjeev K S
+- Shri Raksha
+- T G Varun Kumar
+
+**Guide:** Mrs. Parvathi K, Assistant Professor
+
+---
+
+<p align="center">
+  <em>"Every road we open should be a road we return, restored."</em><br/>
+  Built to make excavation work visible, accountable and complete.
+</p>
