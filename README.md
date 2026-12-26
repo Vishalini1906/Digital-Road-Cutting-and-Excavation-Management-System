@@ -20,8 +20,28 @@ A web application for requesting, approving and tracking road-cutting work, desi
 - [Getting Started](#getting-started)
 - [Testing](#testing)
 - [Security](#security)
-- [Roadmap](#roadmap)
+- [Future Scope](#Future-scope)
 - [Team](#team)
+## Application Screenshots
+Landing Page 
+<img width="801" height="502" alt="image" src="https://github.com/user-attachments/assets/f9996d63-3f64-40ea-9d3c-82c3924df9e1" />
+
+Login page with portal selection
+<img width="941" height="448" alt="image" src="https://github.com/user-attachments/assets/f29300bc-e12d-4878-a86f-8bdafa854cfc" />
+
+Applicant dashboard
+<img width="928" height="448" alt="image" src="https://github.com/user-attachments/assets/5067e332-aa72-4084-bc99-5d64575b90cb" />
+
+Active sites map of the officials portal and dashboard
+<img width="953" height="509" alt="image" src="https://github.com/user-attachments/assets/3f7f9b65-6e07-4b04-8c1e-bd77bbc53bd3" />
+<img width="953" height="459" alt="image" src="https://github.com/user-attachments/assets/133a4712-160b-42c7-a311-a9782c9f2eb9" />
+
+
+
+
+
+
+
 
 ## The Problem
 
@@ -170,10 +190,9 @@ Nine unit tests on the core rules passed on 22 December 2026. They cover referen
 
 Uploaded files are currently reachable through public links. Restrict this before any real use.
 
-## Roadmap
+## Future Scope
 
 - [ ] Email or OTP verification and SMS notifications
-- [ ] Supabase Realtime for instant updates
 - [ ] Mobile app with background location tracking
 - [ ] Online fee and deposit payment, permits with QR codes
 - [ ] Kannada interface
@@ -181,15 +200,10 @@ Uploaded files are currently reachable through public links. Restrict this befor
 
 ## Team
 
-Department of CSE (Data Science), Ballari Institute of Technology & Management (2026–2027)
-
 - Vishalini M ([@Vishalini1906](https://github.com/Vishalini1906))
 - Sanjeev K S
 - Shri Raksha
 - T G Varun Kumar
-
-**Guide:** Mrs. Parvathi K, Assistant Professor
-
 ---
 
 <p align="center">
