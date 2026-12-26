@@ -173,7 +173,7 @@ Open `http://localhost:3000`. Allow location access in the browser to use real G
 node --import tsx --test src/utils/*.test.ts
 ```
 
-Nine unit tests on the core rules passed on 22 December 2026. They cover reference numbering, department routing, status transitions, marker colours, input validation, password handling and session tokens. End-to-end system tests are planned and not yet reported.
+Nine unit tests on the core rules passed. They cover reference numbering, department routing, status transitions, marker colours, input validation, password handling and session tokens. End-to-end system tests are planned and not yet reported.
 
 ## **Security**
 
