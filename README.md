@@ -1,4 +1,4 @@
-# 🏗️ Digital Road Cutting and Excavation Management System
+# Digital Road Cutting and Excavation Management System
 
 A web-based platform designed to digitize and simplify road cutting and excavation permission management for **Ballari City**. The system connects citizens and municipal officials through a centralized platform for permit applications, public complaints, approval workflows, and project status tracking.
 
@@ -124,7 +124,6 @@ npm run build
 
 ## 🚀 Future Enhancements
 
-- Real-time notifications through SMS and email.
 - Advanced GIS-based monitoring.
 - Automated identification of urgent complaints.
 - Detailed analytics and report generation.
@@ -135,6 +134,5 @@ npm run build
 **Project Name:** Digital Road Cutting and Excavation Management System  
 **Project Location:** Ballari, Karnataka, India  
 **Category:** Smart City / E-Governance  
-**Repository:** [GitHub Repository](https://github.com/Vishalini1906/Digital-Road-Cutting-and-Excavation-Management-System)
 
 *Building a smarter, more transparent, and accountable urban infrastructure management system for Ballari City.*
