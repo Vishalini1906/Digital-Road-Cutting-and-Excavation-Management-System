@@ -199,3 +199,8 @@ Uploaded files are currently reachable through public links. Restrict this befor
 - Sanjeev K S
 - Shri Raksha
 - T G Varun Kumar
+
+---
+
+> *"Good roads connect cities; accountable governance keeps them intact."*
+> Built to make every road excavation transparent, traceable, and properly restored.
