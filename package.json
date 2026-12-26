@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "start": "NODE_ENV=production node dist-server/server.mjs",
+    "start": "NODE_ENV=production node -e \"const fs=require('fs'),cp=require('child_process');if(!fs.existsSync('dist/index.html')||!fs.existsSync('dist-server/server.mjs')){cp.execSync('npm run build',{stdio:'inherit'})}\" && NODE_ENV=production node dist-server/server.mjs",
     "build": "vite build && esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/server.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist dist-server server.js",
