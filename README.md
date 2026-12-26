@@ -3,12 +3,6 @@
 A centralized digital portal for requesting, approving, and tracking road-cutting and excavation permits, designed for Ballari City Municipal Corporation, Karnataka.
 It tracks every excavation from initial application and department routing through live GPS work monitoring, citizen complaint handling, and verified road restoration.
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?logo=express)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)
-![Mapbox](https://img.shields.io/badge/Mapbox_GL_JS-000000?logo=mapbox)
-
 ## **Contents**
 
 - [Application Screenshots](#application-screenshots)
