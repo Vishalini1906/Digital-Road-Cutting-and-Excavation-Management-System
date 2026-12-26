@@ -56,52 +56,7 @@ Road and Infrastructure · Water Supply · Underground Drainage · Electrical ·
 
 The system follows a three-tier client-server architecture. The React frontend sends requests to the Express backend, which checks identity and role, validates the data, and reads from or writes to Supabase. The browser never writes to the database directly.
 
-```mermaid
-flowchart TB
-
-    U(["APPLICANTS · OFFICIALS · SUPER ADMIN · CITIZENS"])
-
-    subgraph APP["PRESENTATION LAYER"]
-        direction TB
-        FE["React 19 + TypeScript<br/>Landing Page and Three Portals"]
-    end
-
-    subgraph CORE["APPLICATION LAYER"]
-        direction TB
-        BE["Express REST API<br/>Authentication, Validation,<br/>Workflow Rules, Routing"]
-    end
-
-    subgraph DATA["DATA LAYER · SUPABASE"]
-        direction LR
-        DB[("PostgreSQL<br/>Database")]
-        ST[("Storage<br/>Photos and Documents")]
-    end
-
-    subgraph SERVICES["BROWSER SERVICES & LIBRARIES"]
-        direction LR
-        MAP["Mapbox GL JS<br/>Maps and Search"]
-        GPS["Geolocation API<br/>GPS Coordinates"]
-        CH["Recharts<br/>Dashboard Charts"]
-    end
-
-    U --> FE
-    FE <-->|API Requests| BE
-    FE --- MAP
-    FE --- GPS
-    FE --- CH
-    BE <-->|Records| DB
-    BE <-->|Files| ST
-
-    classDef user fill:#172554,stroke:#60A5FA,color:#FFFFFF,stroke-width:2px
-    classDef frontend fill:#123B5D,stroke:#38BDF8,color:#FFFFFF,stroke-width:2px
-    classDef backend fill:#164E45,stroke:#34D399,color:#FFFFFF,stroke-width:2px
-    classDef service fill:#272B36,stroke:#A78BFA,color:#FFFFFF,stroke-width:1.5px
-
-    class U user
-    class FE frontend
-    class BE backend
-    class DB,ST,MAP,GPS,CH service
-```
+![System Architecture](docs/diagrams/architecture.svg)
 
 ### Architecture Workflow
 
@@ -114,38 +69,7 @@ flowchart TB
 
 ## Application Workflow
 
-```mermaid
-flowchart TB
-
-    A(["Applicant registers and logs in"]) --> B["Submit application<br/>details, map location, documents"]
-    B --> C["Reference number generated<br/>and department assigned"]
-    C --> D{"Official review"}
-
-    D -->|Correction required| E["Applicant corrects<br/>and resubmits"]
-    E --> D
-    D -->|Rejected| X(["Rejected"])
-    D -->|Approved| F["Deadline and work<br/>conditions set"]
-
-    F --> G["Start work<br/>GPS tracking and progress updates"]
-    G <-->|Pause / Resume| P["Work paused"]
-    G --> H["Upload restoration<br/>photographs"]
-    P --> H
-    H --> I{"Restoration verified?"}
-    I -->|No| G
-    I -->|Yes| J(["Application closed"])
-
-    classDef start fill:#172554,stroke:#60A5FA,color:#FFFFFF,stroke-width:2px
-    classDef step fill:#123B5D,stroke:#38BDF8,color:#FFFFFF,stroke-width:2px
-    classDef work fill:#164E45,stroke:#34D399,color:#FFFFFF,stroke-width:2px
-    classDef check fill:#272B36,stroke:#A78BFA,color:#FFFFFF,stroke-width:1.5px
-    classDef stop fill:#5B1A1A,stroke:#F87171,color:#FFFFFF,stroke-width:2px
-
-    class A,J start
-    class B,C,E,F step
-    class G,P,H work
-    class D,I check
-    class X stop
-```
+![Application Workflow](docs/diagrams/application-workflow.svg)
 
 ### Workflow Steps
 
@@ -158,13 +82,7 @@ flowchart TB
 
 ### Complaint Workflow
 
-```mermaid
-flowchart LR
-    A["Submitted"] --> B["Assigned"] --> C["Under<br/>Investigation"] --> D["Action In<br/>Progress"] --> E["Resolved"] --> F(["Closed"])
-
-    classDef step fill:#123B5D,stroke:#38BDF8,color:#FFFFFF,stroke-width:2px
-    class A,B,C,D,E,F step
-```
+![Complaint Workflow](docs/diagrams/complaint-workflow.svg)
 
 ### Map marker colours
 
